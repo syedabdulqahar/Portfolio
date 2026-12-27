@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Syed Abdul Qahar, agentic and gen AI engineer</title>
+<meta name="claude:search" content="Portfolio of Syed Abdul Qahar, an aspiring AI engineer. Visitors paste a job description and see which skills have proof in his projects and which are not on his resume, drawn as a live evidence map.">
+<meta name="theme-color" content="#141518">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="apple-touch-icon" href="./favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+
+</head><body><main>
+<div class="row" aria-label="Theme"><button data-l="">Graphite</button><button data-l="saffron">Saffron</button><button data-l="terminal">Terminal</button></div>
+<h1>Don’t trust my resume. Test it.</h1>
+<p>I’m Syed Abdul Qahar, a computer science student at CUST and an aspiring agentic and gen AI engineer in Rawalpindi and Islamabad. I’m looking for a junior AI/ML or generative AI role.</p>
+<nav class="row social" aria-label="Social links"><a href="https://www.linkedin.com/in/syedabdulqahar" target="_blank" rel="noopener"><b>in</b> LinkedIn</a><a href="https://www.github.com/syedabdulqahar" target="_blank" rel="noopener"><b>&lt;/&gt;</b> GitHub</a><a href="mailto:syedabdulqahar2004@gmail.com"><b>@</b> Email</a></nav>
+
+<h2>Paste your job description</h2>
+<textarea id="jd" aria-label="Job description">We need Python, FastAPI, RAG, LangChain, React, PostgreSQL, Docker and AWS.</textarea>
+<div class="row"><button id="run">Check the evidence</button></div>
+<p id="score" role="status"></p><div id="verdict"></div>
+<p><small>This matches a fixed list of common skills in your browser. Nothing is sent anywhere.</small></p>
+
+<h2>Evidence map</h2>
+<p>Choose a skill or a project to see what connects to it.</p>
+<div id="map"><svg aria-hidden="true"></svg><div id="skills"></div><div id="projects"></div></div>
+<div id="proof" aria-live="polite">Your selection’s proof appears here.</div>
+
+<h2>PakLawAI in numbers</h2>
+<div class="stats box">
+<p><span class="num" data-n="13268">13,268</span>Pakistani legal PDFs searched for contradictions</p>
+<p><span class="num" data-n="284810">284,810</span>text chunks</p>
+<p><span class="num">488/500</span>expected PDFs retrieved across a 500-law cohort</p>
+<p><span class="num">89.4%</span>acceptable headline match</p>
+<p><span class="num">7.66s</span>median latency</p></div>
+
+<h2>Experience and education</h2>
+<div class="box"><h3>AI/ML intern, Proton Soft Tech</h3><p>2025, six weeks. Preprocessed Kaggle datasets with Python and scikit-learn, and built and evaluated models including logistic regression and a CNN.</p></div>
+<div class="box"><h3>BS Computer Science, CUST Islamabad</h3><p>2023 to 2027. CGPA 3.26. Dean’s Honor Roll, 2025.</p><p>Intermediate in Computer Science, Punjab Group of Colleges, 2020 to 2022, grade B.</p></div>
+<div class="box"><h3>Certificates and volunteering</h3><p>Python for Everybody, Python Data Structures, and Python for Accessing Web Data (University of Michigan, Coursera).</p><p>Five weeks volunteering with Islamabad Traffic Police.</p></div>
+
+<h2>Contact</h2>
+<div class="stats social"><a href="https://www.linkedin.com/in/syedabdulqahar" target="_blank" rel="noopener">Connect on LinkedIn<br><small>in/syedabdulqahar</small></a><a href="https://www.github.com/syedabdulqahar" target="_blank" rel="noopener">Read my code on GitHub<br><small>syedabdulqahar</small></a><a href="mailto:syedabdulqahar2004@gmail.com">Send me an email<br><small style="overflow-wrap:anywhere">syedabdulqahar2004@gmail.com</small></a></div>
+<div class="row"><button id="copy">Copy email address</button></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const move=(e,k,o)=>{if(window.Motion&&!calm)Motion.animate(e,k,o)};
+const P={law:['PakLawAI','Final year project, 2026 to present. An LLM system that finds contradictions in Pakistani law, using a RAG pipeline with ChromaDB. Next.js and FastAPI.'],
+portal:['Secure resource portal','2025. RBAC and ABAC in PostgreSQL and Python, with database-level policies for attribute-driven permissions.'],
+cli:['CLI chatbot','A Python command line chatbot that calls an LLM API directly over HTTP with httpx.'],
+clones:['Instagram and WhatsApp clones','2024 to 2025. React and ES6, focused on layout, responsiveness and interaction.'],
+food:['Restaurant ordering site','2024 to 2025. Freelance UI/UX for Hungry Pizza, Dastoor Cafe, delivered to a real client.'],
+intern:['AI/ML internship','Proton Soft Tech, 2025. Data preprocessing and model building with Python and scikit-learn.']};
+const S=[['Python','python','law portal cli intern'],['LLMs','llms?','law cli'],['RAG','rag|retrieval','law'],['FastAPI','fastapi','law'],['PostgreSQL','postgres(ql)?|sql','law portal'],['Next.js','next\\.?js','law'],['React','react(\\.js)?','clones'],['JavaScript','javascript|es6','clones'],['RBAC/ABAC','rbac|abac|access control','portal'],['HTTP APIs','httpx|rest|apis?','cli'],['scikit-learn','scikit|sklearn|machine learning','intern'],['UI/UX','ui|ux','food']];
+const listed=[['LangChain','langchain'],['NLP','nlp|nli'],['Prompt engineering','prompt'],['Git','git|github']];
+const gaps=['Docker','Kubernetes','AWS','Azure','GCP','TensorFlow','PyTorch','Node','MongoDB','TypeScript','Java','CI/CD','LangGraph','Django','Figma','Flutter'];
+const has=(re,t)=>new RegExp('(^|[^a-z])('+re+')(?![a-z])','i').test(t);
+function btn(box,text,key){const b=document.createElement('button');b.textContent=text;b.dataset.k=key;b.setAttribute('aria-pressed','false');$(box).append(b);return b}
+S.forEach((s,i)=>btn('#skills',s[0],'s'+i).onclick=()=>light([i],null));
+Object.keys(P).forEach(k=>btn('#projects',P[k][0],k).onclick=()=>light(null,k));
+const links=[];S.forEach((s,i)=>s[2].split(' ').forEach(p=>{const l=document.createElementNS('http://www.w3.org/2000/svg','path');$('svg').append(l);links.push({i,p,l})}));
+function draw(){const m=$('#map').getBoundingClientRect();links.forEach(({i,p,l})=>{const a=$(`[data-k="s${i}"]`).getBoundingClientRect(),b=$(`[data-k="${p}"]`).getBoundingClientRect(),x=a.right-m.left,y=a.top+a.height/2-m.top,X=b.left-m.left,Y=b.top+b.height/2-m.top,c=(x+X)/2;l.setAttribute('d',`M${x} ${y}C${c} ${y} ${c} ${Y} ${X} ${Y}`)})}
+function light(sk,pr){
+ const on=links.filter(x=>sk?sk.includes(x.i):x.p===pr);
+ links.forEach(x=>x.l.classList.toggle('on',on.includes(x)));
+ const keys=new Set(on.flatMap(x=>['s'+x.i,x.p]));
+ all('#map button').forEach(b=>{b.classList.toggle('dim',!keys.has(b.dataset.k));b.setAttribute('aria-pressed',keys.has(b.dataset.k))});
+ on.forEach((x,n)=>move(x.l,{pathLength:[0,1]},{duration:.6,delay:n*.04}));
+ const box=$('#proof');box.textContent='';
+ [...new Set(on.map(x=>x.p))].forEach(k=>{const h=document.createElement('h3'),p=document.createElement('p');[h.textContent,p.textContent]=P[k];box.append(h,p)});
+ move(box,{opacity:[0,1],y:[12,0]},{duration:.35});
+}
+function check(){
+ const t=$('#jd').value,v=$('#verdict');v.textContent='';
+ const hit=S.map((s,i)=>has(s[1],t)?i:-1).filter(i=>i>=0);
+ const res=[...hit.map(i=>[S[i][0]+': shown in a project','ok']),...listed.filter(s=>has(s[1],t)).map(s=>[s[0]+': listed on resume','ok']),...gaps.filter(g=>has(g.replace('/','\\/').toLowerCase(),t)).map(g=>[g+': not on resume','no'])];
+ res.forEach(([x,c],n)=>{const e=document.createElement('span');e.textContent=x;e.className=c;v.append(e);move(e,{scale:[0,1]},{type:'spring',delay:n*.07})});
+ $('#score').textContent=res.length?`${res.filter(r=>r[1]==='ok').length} of ${res.length} recognised skills are on my resume.`:'No skills from my list were recognised. Try pasting the requirements section.';
+ light(hit,null);
+}
+const pop=document.createElement('div');pop.id='pop';pop.hidden=true;
+pop.innerHTML='<div class="who"><span class="ico" aria-hidden="true"><img src="github-mark.svg" alt="" width="24" height="24" onerror="this.parentNode.textContent=`</>`"></span><div><b>Syed Abdul Qahar</b><br>@syedabdulqahar</div></div><p></p><a href="https://www.github.com/syedabdulqahar" target="_blank" rel="noopener">View my GitHub</a>';
+document.body.append(pop);let wait;
+const keep=()=>clearTimeout(wait),hide=()=>{keep();wait=setTimeout(()=>pop.hidden=true,250)};
+function show(b){keep();pop.querySelector('p').textContent=P[b.dataset.k][0];pop.hidden=false;const r=b.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,up=r.top>h+12;
+pop.style.left=Math.max(8,Math.min(r.right-w,innerWidth-w-8))+scrollX+'px';pop.style.top=(up?r.top-h-6:r.bottom+6)+scrollY+'px';
+move(pop,{opacity:[0,1],scale:[.92,1]},{duration:.2})}
+all('#projects button').forEach(b=>{b.addEventListener('pointerenter',()=>show(b));b.addEventListener('focus',()=>show(b));b.addEventListener('pointerleave',hide);b.addEventListener('blur',hide)});
+pop.onpointerenter=keep;pop.onpointerleave=hide;pop.addEventListener('focusin',keep);pop.addEventListener('focusout',hide);
+addEventListener('keydown',e=>{if(e.key==='Escape')pop.hidden=true});
+$('#copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('syedabdulqahar2004@gmail.com');b.textContent='Email address copied'}catch{b.textContent='syedabdulqahar2004@gmail.com'}};
+$('#run').onclick=check;
+all('[data-l]').forEach(b=>b.onclick=()=>{document.documentElement.dataset.look=b.dataset.l;all('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+addEventListener('resize',draw);new ResizeObserver(draw).observe($('#map'));draw();check();
+if(window.Motion&&!calm){Motion.animate('h1',{opacity:[0,1],y:[40,0]},{duration:.8});
+all('[data-n]').forEach(e=>Motion.inView(e,()=>{Motion.animate(0,+e.dataset.n,{duration:1.4,onUpdate:n=>e.textContent=Math.round(n).toLocaleString('en-US')})}))}
+</script></body></html>
